@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "relaybrief"
+version = "0.1.0"
+description = "Local-first Git project handoffs for AI coding tools"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["git", "developer-tools", "ai", "handoff", "cli"]
+classifiers = ["Development Status :: 3 - Alpha", "Environment :: Console", "Programming Language :: Python :: 3"]
+dependencies = []
+
+[project.scripts]
+relaybrief = "relaybrief.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
