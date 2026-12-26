@@ -1,8 +1,22 @@
 # RelayBrief
 
-**Switch coding agents without starting from zero.**
+**Switch AI coding agents without starting from zero.**
 
-RelayBrief is a small, offline command-line tool that builds a reviewable project handoff from a Git working tree. Paste the result into your next AI coding session or share it with a collaborator.
+[![CI](https://github.com/liamflanagan01/relaybrief/actions/workflows/ci.yml/badge.svg)](https://github.com/liamflanagan01/relaybrief/actions) [![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
+
+Moving from Codex to Claude Code, Cursor, or another coding tool? Generate a reviewable handoff from your Git working tree, add a goal and notes, and continue the task in your next session. RelayBrief is a free, open-source CLI that runs locally with no AI API key.
+
+```text
+ Your Git project + goal + notes
+                 |
+             relaybrief
+                 |
+       Reviewable Markdown / JSON
+                 |
+       Your next coding session
+```
+
+[See an actual example handoff](examples/handoff.md) · [Report a bug or suggest a feature](https://github.com/liamflanagan01/relaybrief/issues)
 
 Unlike a repository dump, the default brief contains **metadata, not source code**. You decide which file excerpts to include. It never calls an AI API, uploads your project, or modifies your Git history.
 
@@ -10,11 +24,19 @@ Unlike a repository dump, the default brief contains **metadata, not source code
 
 Requires Python 3.10+ and Git. No runtime Python dependencies.
 
-From this repository:
+Install directly from GitHub without manually cloning the repository:
 
 ```sh
-python -m pip install .
+python -m pip install git+https://github.com/liamflanagan01/relaybrief.git
 ```
+
+Prefer an isolated CLI install? If you already have [pipx](https://pipx.pypa.io/):
+
+```sh
+pipx install git+https://github.com/liamflanagan01/relaybrief.git
+```
+
+Or clone the repository and run `python -m pip install .`. A Python virtual environment is recommended if your system manages Python packages.
 
 Inside any Git project:
 
@@ -25,6 +47,10 @@ relaybrief --goal "Finish the OAuth flow" \
 ```
 
 Review the generated Markdown, remove anything private, then paste it into your next coding session. The recipient still needs access to the project to make edits; RelayBrief is a handoff, not a repository transfer.
+
+**Try it on a small project first.** Tell the next agent: “Use the following brief as context. Verify the current repository state before making edits.”
+
+RelayBrief does not summarize chat history or automatically infer what you were trying to do: the goal and notes are yours to supply.
 
 ### Optional source context
 
@@ -85,5 +111,15 @@ PYTHONPATH=src python -m relaybrief --help
 ## Roadmap
 
 RelayBrief is an early release. The next priorities are feedback from real users, structured progress/checklist fields, configurable safe file exclusions, and editor integrations if the CLI proves useful. No telemetry, paid API key, or agent subscription is required.
+
+## Help shape RelayBrief
+
+This is an early project. If you switch between AI coding tools, try it on one real task. We would love to know:
+
+- Did the handoff save you time?
+- What context do you still have to recreate manually?
+- Which coding tool or editor should we support next?
+
+Share feedback in [GitHub Issues](https://github.com/liamflanagan01/relaybrief/issues). Please use sanitized examples, not private project details. If it helped you, a GitHub star helps other developers discover it.
 
 Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). MIT licensed.
